@@ -1,0 +1,22 @@
+services:
+
+  postgres:
+    image: postgres:17
+
+    container_name: print-external-db
+
+    environment:
+      POSTGRES_DB: print_external
+      POSTGRES_USER: print_external
+      POSTGRES_PASSWORD: print_external
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
